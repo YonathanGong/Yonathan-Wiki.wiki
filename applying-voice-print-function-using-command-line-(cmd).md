@@ -10,14 +10,14 @@ the downloaded file will be uploaded to a temperary location on S3, listed on th
 Pat attention that in some cases you'll have to manually covert the segment files from `csv` format to `txt`
 * **Command prompt** -  using cmd use the following syntax: `aws s3 sync --dryrun <s3 path beginning with s3://> <local path>`, for example: `aws s3 sync --dryrun s3://gong-transient-data/Processor/4153930443137466670/4mxypuxz8pk4aebszpa/SpeakerVerification/2018-05-14/57164 c:\temp\voiceprint\Processor/4153930443137466670/4mxypuxz8pk4aebszpa/SpeakerVerification/2018-05-14/57164`.
 
-The next step is to run an enrollement on the audio files. We choose 3 files and put them in an input folder. The next step will allow us to run the enrollement on a docker image from our Windows:
+2. The next step is to run an enrollement on the audio files. We choose 3 files and put them in an input folder. The next step will allow us to run the enrollement on a docker image from our Windows:
 
 `docker run -v <path-to-input-folder> :/gong-input -v <path-to-output-folder> :/gong-output -w /opt/gong/app <image-name>:<tag> voice/speaker_verification/src/model/speaker_cli.py shared enroll --assigned-speaker-id <speaker-id> --input-folder /gong-input --output-folder /gong-output`
 
 for example: `docker run -v C:\temp\docker_map\input-voiceprint\1240471456514515757\graeter_than_15:/gong-input  -v C:\temp\docker_map\enrollments\1240471456514515757\graeter_than_15:/gong-output  -v C:\temp\docker_map\logs\1240471456514515757\graeter_than_15:/gong-log -w /opt/gong/app 773717389952.dkr.ecr.us-east-1.amazonaws.com/gong_speaker_verification:latest voice/speaker_verification/src/model/speaker_cli.py shared enroll --assigned-speaker-id 1240471456514515757 --input-folder /gong-input --output-folder /gong-output`
 
 
-The following stage will be to score calls using the new enrollement:
+3. The following stage will be to score calls using the new enrollement:
 the syntax, here too ran in `cmd` is:
 `docker run -v C:\temp\docker_map\input-voiceprint\1240471456514515757:/gong-input  -v C:\temp\docker_map\scores\1240471456514515757\graeter_than_15:/gong-output  -v C:\temp\docker_map\enrollments\1240471456514515757\graeter_than_15\ivector:/gong-model -w /opt/gong/app 773717389952.dkr.ecr.us-east-1.amazonaws.com/gong_speaker_verification:latest voice/speaker_verification/src/model/speaker_cli.py shared score --enroll_folder /gong-model --input-folder /gong-input --output-folder /gong-output` --to edit 
 
