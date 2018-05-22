@@ -1,4 +1,6 @@
-This is a short guide written in order to organize the knowledge about how to run the voice print model enrollment functions:
+This is a short guide written in order to organize the knowledge about how to run the voice print model enrollment functions through the command line:
+
+--- Before you begins, please follow the following [instructions](https://github.com/Honeyfy/gong_research/wiki/Pulling-a-Gong-docker-image-from-production)---
 
 1. First we should download the calls audio files and their corresponding segments text files. this could be done in 3 methods:
 * __Manually__ - by entering the S3 website and browsing to the needed folder- this is the quickest methods for dowanloading files if a single call.
