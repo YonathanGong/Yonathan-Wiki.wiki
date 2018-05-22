@@ -19,7 +19,7 @@ for example: `docker run -v C:\temp\docker_map\input-voiceprint\1240471456514515
 
 3. The following stage will be to score calls using the new enrollement:
 the syntax, here too ran in `cmd` is:
-`docker run -v <path-to-input-folder>:/gong-input  -v <path-to-output-folder>:/gong-output  -v <path-to-model's-ivectors-folder>:/gong-model -w /opt/gong/app 773717389952.dkr.ecr.us-east-1.amazonaws.com/gong_speaker_verification:latest voice/speaker_verification/src/model/speaker_cli.py shared score --enroll_folder /gong-model --input-folder /gong-input --output-folder /gong-output` --to edit 
+`docker run -v <path-to-input-folder>:/gong-input  -v <path-to-output-folder>:/gong-output  -v <path-to-model's-ivectors-folder>:/gong-model -w /opt/gong/app 773717389952.dkr.ecr.us-east-1.amazonaws.com/gong_speaker_verification:latest voice/speaker_verification/src/model/speaker_cli.py shared score --enroll_folder /gong-model --input-folder /gong-input --output-folder /gong-output` 
 
 for example: `docker run -v C:\temp\docker_map\input-voiceprint\1240471456514515757:/gong-input  -v C:\temp\docker_map\scores\1240471456514515757\graeter_than_15:/gong-output  -v C:\temp\docker_map\enrollments\1240471456514515757\graeter_than_15\ivector:/gong-model -w /opt/gong/app 773717389952.dkr.ecr.us-east-1.amazonaws.com/gong_speaker_verification:latest voice/speaker_verification/src/model/speaker_cli.py shared score --enroll_folder /gong-model --input-folder /gong-input --output-folder /gong-output`
 
